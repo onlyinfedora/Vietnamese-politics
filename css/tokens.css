@@ -1,0 +1,205 @@
+/* ==========================================================================
+   CỔNG CHÍNH TRỊ LUẬN VIỆT NAM — Design Tokens
+   Ceremonial Vietnamese Crimson, Imperial Bronze-Gold & Crisp Ivory Parchment
+   ========================================================================== */
+
+:root {
+  /* Ceremonial & Editorial Canvas */
+  --bg-canvas: #F5F1E8;
+  --bg-surface: #FFFDF9;
+  --bg-surface-alt: #EFE8D9;
+  --bg-elevated: #FFFFFF;
+  --bg-sidebar: #F2EBDD;
+  --bg-code: #211B19;
+
+  /* Official Vietnamese Portal Ceremonial Palette */
+  --state-red-deep: #6D0D0D;
+  --state-red: #9A1616;
+  --state-red-bright: #B81F1F;
+  --state-gold: #C8962E;
+  --state-gold-bright: #E5B952;
+  --state-gold-deep: #8A6114;
+
+  /* Ink Typography */
+  --ink-primary: #1B1715;
+  --ink-secondary: #4A423B;
+  --ink-muted: #786E65;
+  --ink-inverse: #FFFDF8;
+
+  /* Semantic Aliases */
+  --crimson-900: #6D0D0D;
+  --crimson-700: #9A1616;
+  --crimson-600: #B81F1F;
+  --crimson-500: #CC2D2D;
+  --crimson-soft: rgba(154, 22, 22, 0.085);
+  --crimson-border: rgba(154, 22, 22, 0.28);
+
+  --gold-700: #8A6114;
+  --gold-600: #B68324;
+  --gold-500: #D4A138;
+  --gold-soft: rgba(182, 131, 36, 0.12);
+  --gold-border: rgba(182, 131, 36, 0.38);
+
+  --emerald-600: #1A6B46;
+  --emerald-soft: rgba(26, 107, 70, 0.10);
+  --sapphire-600: #1B4974;
+  --sapphire-soft: rgba(27, 73, 116, 0.10);
+  --amber-600: #B45309;
+  --amber-soft: rgba(180, 83, 9, 0.12);
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(27, 23, 21, 0.10);
+  --border-strong: rgba(27, 23, 21, 0.22);
+  --border-accent: rgba(154, 22, 22, 0.34);
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(27, 23, 21, 0.05);
+  --shadow-sm: 0 4px 14px rgba(27, 23, 21, 0.07);
+  --shadow-md: 0 12px 30px rgba(27, 23, 21, 0.10);
+  --shadow-lg: 0 22px 54px rgba(27, 23, 21, 0.16);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Sizing & Radii */
+  --sidebar-width: 276px;
+  --topbar-height: 58px;
+  --radius-sm: 6px;
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --trans-fast: 160ms var(--ease-out);
+  --trans-med: 280ms var(--ease-out);
+}
+
+/* Dark Study Lamp Mode ("Đèn Bàn Nghiên Cứu Khuya") */
+[data-theme="dark"] {
+  --bg-canvas: #120F0E;
+  --bg-surface: #1B1715;
+  --bg-surface-alt: #241F1C;
+  --bg-elevated: #2B2521;
+  --bg-sidebar: #161311;
+  --bg-code: #0C0A09;
+
+  --ink-primary: #F4EFE6;
+  --ink-secondary: #C8BFB2;
+  --ink-muted: #91867A;
+  --ink-inverse: #120F0E;
+
+  --crimson-900: #F87171;
+  --crimson-700: #E55353;
+  --crimson-600: #F06262;
+  --crimson-500: #F87171;
+  --crimson-soft: rgba(229, 83, 83, 0.15);
+  --crimson-border: rgba(229, 83, 83, 0.36);
+
+  --gold-700: #F3D185;
+  --gold-600: #E5B952;
+  --gold-500: #EFC667;
+  --gold-soft: rgba(229, 185, 82, 0.15);
+  --gold-border: rgba(229, 185, 82, 0.36);
+
+  --emerald-600: #4ADE80;
+  --emerald-soft: rgba(74, 222, 128, 0.12);
+  --sapphire-600: #60A5FA;
+  --sapphire-soft: rgba(96, 165, 250, 0.14);
+  --amber-600: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+
+  --border-subtle: rgba(244, 239, 230, 0.10);
+  --border-strong: rgba(244, 239, 230, 0.20);
+  --border-accent: rgba(229, 83, 83, 0.42);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Global Reset + Subtle Dong Son Bronze-Drum Geometric Filigree Canvas */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  /* Subtle Vietnamese Dong Son radial & lattice architectural backdrop */
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(182, 131, 36, 0.085) 0%, transparent 42%),
+    radial-gradient(circle at 14% 92%, rgba(154, 22, 22, 0.06) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23B68324' stroke-opacity='0.065' stroke-width='0.8'%3E%3Ccircle cx='60' cy='60' r='48'/%3E%3Ccircle cx='60' cy='60' r='30' stroke-dasharray='3 4'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M60 6v108M6 60h108M22 22l76 76M98 22L22 98' stroke-opacity='0.04'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--ink-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color var(--trans-med), color var(--trans-med);
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(229, 185, 82, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 14% 92%, rgba(229, 83, 83, 0.06) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E5B952' stroke-opacity='0.045' stroke-width='0.8'%3E%3Ccircle cx='60' cy='60' r='48'/%3E%3Ccircle cx='60' cy='60' r='30' stroke-dasharray='3 4'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--crimson-700);
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--crimson-soft);
+  color: var(--crimson-700);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
