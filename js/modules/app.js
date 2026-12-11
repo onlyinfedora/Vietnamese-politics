@@ -6,6 +6,7 @@ window.TrietHoc = window.TrietHoc || {};
   const store = window.TrietHoc.Store;
   const account = window.TrietHoc.Account;
   const views = window.TrietHoc.Views;
+  const quotes = window.TrietHoc.Data.PHILOSOPHY_QUOTES;
 
   function esc(value) {
     return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,65 +25,50 @@ window.TrietHoc = window.TrietHoc || {};
     const lessons = window.TrietHoc.Data.getAllLessons();
     const last = lessons.find((lesson) => lesson.id === store.state.progress.lastLessonId) || lessons[0];
     const completed = lessons.filter((lesson) => store.state.progress.completedLessons[lesson.id]).length;
+    const today = new Date();
+    const day = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86_400_000;
+    const quote = quotes[day % quotes.length];
 
     container.innerHTML = `
       <section class="home-hero">
         <div class="home-hero-copy">
-          <p class="eyebrow">Chính trị Việt Nam</p>
-          <h1>Hiểu chính trị từ những điều căn bản</h1>
-          <p>Tìm hiểu hệ thống chính trị, Hiến pháp, kinh tế và những tư tưởng giúp ta nhìn rõ hơn đời sống xã hội. Mỗi chủ đề đều có tài liệu để đọc và đối chiếu.</p>
+          <p class="eyebrow">Tự học triết học và chính trị</p>
+          <h1>Triết học bắt đầu bằng một câu hỏi</h1>
+          <p>Vì sao ta tin điều mình tin? Thế nào là một quyết định công bằng? Từ chuyện thường ngày đến chính trị, có nhiều điều đáng để hỏi lại.</p>
           <div class="home-hero-actions">
             <button class="btn btn-primary" id="heroContinueBtn" type="button">Tiếp tục học</button>
-            <button class="btn btn-secondary" data-route-to="references" type="button">Xem tài liệu tham khảo</button>
+            <button class="btn btn-secondary" data-route-to="essays" type="button">Đọc bài viết</button>
           </div>
           <p class="home-progress">Đã hoàn thành ${completed} trên ${lessons.length} bài học</p>
         </div>
         <div class="home-hero-side">
-          <div class="home-hero-card">
-            <span>Gợi ý tìm hiểu</span>
-            <p>Hiến pháp quy định như thế nào về quyền và nghĩa vụ của công dân?</p>
-            <button class="btn btn-hero-glass btn-sm" type="button" data-route-to="vn-law">Tìm hiểu Hiến pháp</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="home-section">
-        <div class="home-section-heading"><div><p class="eyebrow">Tìm hiểu theo chủ đề</p><h2>Chính trị và đời sống</h2></div><p>Bắt đầu từ những vấn đề gần với thực tế Việt Nam.</p></div>
-        <div class="home-topics">
-          <button class="home-topic" type="button" data-route-to="vn-party"><span>01</span><h3>Đảng và hệ thống chính trị</h3><p>Tổ chức, nguyên tắc và các mốc phát triển của Đảng.</p><strong>Đọc chuyên đề</strong></button>
-          <button class="home-topic" type="button" data-route-to="vn-law"><span>02</span><h3>Hiến pháp và pháp luật</h3><p>Quyền công dân, tổ chức nhà nước và hệ thống pháp luật.</p><strong>Đọc chuyên đề</strong></button>
-          <button class="home-topic" type="button" data-route-to="vn-economy"><span>03</span><h3>Kinh tế Việt Nam</h3><p>Đổi mới, định hướng phát triển và các vùng kinh tế.</p><strong>Đọc chuyên đề</strong></button>
-        </div>
-      </section>
-
-      <section class="home-section home-feature">
-        <div>
-          <p class="eyebrow">Từ văn kiện đến bài học</p>
-          <h2>Nhìn lại những thay đổi gần đây</h2>
-          <p>Hiến pháp năm 2013 được sửa đổi, bổ sung một số điều vào năm 2025. Nghị quyết Đại hội XIV năm 2026 tiếp tục đề ra các mục tiêu phát triển đến năm 2030 và tầm nhìn năm 2045.</p>
-          <button class="text-button" type="button" data-route-to="references">Đọc văn kiện và nguồn tham khảo</button>
-          <figure class="home-feature-photo">
-            <img src="assets/images/tu-lieu/nha-quoc-hoi.jpg" alt="Tòa nhà Quốc hội Việt Nam tại Hà Nội" loading="lazy">
-            <figcaption>Tòa nhà Quốc hội Việt Nam tại Hà Nội.</figcaption>
+          <figure class="home-hero-card">
+            <blockquote cite="${esc(quote.url)}">“${esc(quote.text)}”</blockquote>
+            <figcaption>${esc(quote.author)}</figcaption>
           </figure>
         </div>
-        <div class="home-reading-list">
-          <a href="https://baochinhphu.vn/nghi-quyet-sua-doi-bo-sung-mot-so-dieu-cua-hien-phap-nuoc-cong-hoa-xa-hoi-chu-nghia-viet-nam-102250616182817701.htm" target="_blank" rel="noopener noreferrer"><span>16.06.2025</span><strong>Sửa đổi, bổ sung một số điều của Hiến pháp</strong><small>Báo Chính phủ</small></a>
-          <a href="https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm" target="_blank" rel="noopener noreferrer"><span>06.02.2026</span><strong>Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV</strong><small>Báo Chính phủ</small></a>
-        </div>
       </section>
 
       <section class="home-section">
-        <div class="home-section-heading"><div><p class="eyebrow">Triết học và đời sống</p><h2>Bắt đầu từ những chuyện thường ngày</h2></div><button class="btn btn-secondary btn-sm" type="button" data-route-to="essays">Xem tất cả bài đọc</button></div>
+        <div class="home-section-heading"><div><p class="eyebrow">Bài đọc</p><h2>Bắt đầu từ những chuyện thường ngày</h2></div><button class="btn btn-secondary btn-sm" type="button" data-route-to="essays">Xem tất cả bài đọc</button></div>
         <div class="essay-grid essay-preview">${views.Essays.renderCards(window.TrietHoc.Data.ESSAYS.slice(0, 3), 'h3')}</div>
       </section>
 
       <section class="home-section">
-        <div class="home-section-heading"><div><p class="eyebrow">Dành thời gian tìm hiểu</p><h2>Học theo cách của bạn</h2></div></div>
+        <div class="home-section-heading"><h2>Khám phá triết học</h2></div>
         <div class="home-tools">
           <button class="home-tool" type="button" data-route-to="lessons"><h3>Bài giảng</h3><p>Đọc từng bài, ghi chú và theo dõi tiến độ.</p><strong>Xem bài giảng</strong></button>
           <button class="home-tool" type="button" data-route-to="timeline"><h3>Danh nhân và triết gia</h3><p>Tìm hiểu con người, tác phẩm và bối cảnh lịch sử.</p><strong>Xem danh nhân</strong></button>
-          <button class="home-tool" type="button" data-route-to="arena"><h3>Ôn tập</h3><p>Thử câu hỏi và vận dụng kiến thức vào tình huống.</p><strong>Bắt đầu ôn tập</strong></button>
+          <button class="home-tool" type="button" data-route-to="graph"><h3>Bản đồ khái niệm</h3><p>Xem các khái niệm triết học liên hệ với nhau ra sao.</p><strong>Mở bản đồ</strong></button>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-section-heading"><h2>Chính trị và xã hội</h2><button class="btn btn-secondary btn-sm" type="button" data-route-to="references">Văn kiện và tài liệu</button></div>
+        <div class="home-tools">
+          <button class="home-tool" type="button" data-route-to="vn-party"><h3>Đảng và hệ thống chính trị</h3><p>Tìm hiểu cách tổ chức và vận hành của hệ thống chính trị Việt Nam.</p><strong>Đọc chuyên đề</strong></button>
+          <button class="home-tool" type="button" data-route-to="vn-law"><h3>Hiến pháp và pháp luật</h3><p>Đọc về quyền công dân, tổ chức nhà nước và các nguyên tắc pháp lý.</p><strong>Đọc chuyên đề</strong></button>
+          <button class="home-tool" type="button" data-route-to="vn-economy"><h3>Kinh tế Việt Nam</h3><p>Tìm hiểu công cuộc Đổi mới và cách các lựa chọn kinh tế ảnh hưởng đến đời sống.</p><strong>Đọc chuyên đề</strong></button>
         </div>
       </section>
       <footer class="home-footer">Trang tự học độc lập. Tài liệu tham khảo không thay thế văn bản gốc hoặc chương trình đào tạo chính thức.</footer>`;
@@ -97,7 +83,7 @@ window.TrietHoc = window.TrietHoc || {};
     references: 'Văn kiện và tài liệu',
     lessons: 'Bài giảng',
     lesson: 'Bài học',
-    essays: 'Triết học và đời sống',
+    essays: 'Bài đọc triết học',
     essay: 'Bài đọc',
     labs: 'Aristotle và thế giới',
     graph: 'Bản đồ khái niệm',
@@ -127,7 +113,7 @@ window.TrietHoc = window.TrietHoc || {};
       });
       const lesson = route === 'lesson' && window.TrietHoc.Data.getAllLessons().find((item) => item.id === currentParams.lessonId);
       const essay = route === 'essay' && window.TrietHoc.Data.ESSAYS.find((item) => item.id === currentParams.essayId);
-      document.getElementById('topbarBreadcrumb').textContent = lesson ? lesson.title : essay ? essay.title : BREADCRUMBS[route] || 'Chính trị Việt Nam';
+      document.getElementById('topbarBreadcrumb').textContent = lesson ? lesson.title : essay ? essay.title : BREADCRUMBS[route] || 'Triết học và đời sống';
       const root = document.getElementById('pageContent');
       if (route === 'dashboard') renderDashboard(root);
       else if (route === 'vn-party') views.VnPortal.renderParty(root);

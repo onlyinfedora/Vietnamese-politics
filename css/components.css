@@ -57,16 +57,6 @@
   color: var(--ink-primary);
 }
 
-.btn-hero-glass {
-  background: rgba(255, 253, 248, 0.14);
-  color: #FFFDF8;
-  border-color: rgba(255, 253, 248, 0.28);
-  backdrop-filter: blur(8px);
-}
-.btn-hero-glass:hover {
-  background: rgba(255, 253, 248, 0.24);
-}
-
 .btn-sm {
   padding: 0.42rem 0.8rem;
   font-size: 0.8rem;

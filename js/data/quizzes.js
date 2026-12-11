@@ -1,20 +1,37 @@
 /* ==========================================================================
    Data: Quizzes (24 Qs), Political Dilemma Simulator (5 Scenarios),
-   3D Flashcards (20 Cards), Worldview Compass (8 Scenarios), Daily Quotes
+   3D Flashcards (20 Cards), Worldview Compass (8 Scenarios), Philosophy Quotes
    ========================================================================== */
 
 window.TrietHoc = window.TrietHoc || {};
 window.TrietHoc.Data = window.TrietHoc.Data || {};
 
-window.TrietHoc.Data.DAILY_QUOTES = [
-  { text: 'Các nhà triết học đã chỉ giải thích thế giới bằng nhiều cách khác nhau, song vấn đề là cải tạo thế giới.', author: 'C. Mác — Luận cương về Phơbách (1845)' },
-  { text: 'Việc gì lợi cho dân, ta phải hết sức làm. Việc gì hại đến dân, ta phải hết sức tránh.', author: 'Chủ tịch Hồ Chí Minh (1945)' },
-  { text: 'Con người về bản chất là một động vật chính trị.', author: 'Aristotle — Chính trị luận (Politics)' },
-  { text: 'Học, học nữa, học mãi!', author: 'V.I. Lênin' },
-  { text: 'Lý luận mà không liên hệ với thực tiễn là lý luận suông.', author: 'Chủ tịch Hồ Chí Minh' },
-  { text: 'Để không ai lạm dụng quyền lực, phải dùng quyền lực để kiểm soát quyền lực.', author: 'Montesquieu — Tinh thần pháp luật' },
-  { text: 'Không có chân lý trừu tượng, chân lý luôn luôn cụ thể.', author: 'V.I. Lênin' },
-  { text: 'Sống một cuộc đời không tự soi xét thì không đáng sống.', author: 'Socrates' }
+window.TrietHoc.Data.PHILOSOPHY_QUOTES = [
+  {
+    text: 'Một đời sống không được tự soi xét thì không đáng sống.',
+    author: 'Socrates',
+    url: 'https://classics.mit.edu/Plato/apology.html'
+  },
+  {
+    text: 'Theo bản tính, con người ai cũng muốn hiểu biết.',
+    author: 'Aristotle',
+    url: 'https://classics.mit.edu/Aristotle/metaphysics.1.i.html'
+  },
+  {
+    text: 'Học mà không suy nghĩ thì mơ hồ; suy nghĩ mà không học thì nguy.',
+    author: 'Khổng Tử',
+    url: 'https://www.analects.net/analects/2/15/'
+  },
+  {
+    text: 'Có những điều nằm trong tầm kiểm soát của ta, có những điều thì không.',
+    author: 'Epictetus',
+    url: 'https://classics.mit.edu/Epictetus/epicench.html'
+  },
+  {
+    text: 'Các nhà triết học chỉ giải thích thế giới bằng nhiều cách khác nhau; vấn đề là cải tạo thế giới.',
+    author: 'C. Mác',
+    url: 'https://www.marxists.org/archive/marx/works/1845/theses/theses.htm'
+  }
 ];
 
 window.TrietHoc.Data.QUIZZES = [

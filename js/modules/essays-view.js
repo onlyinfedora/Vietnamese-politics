@@ -27,7 +27,7 @@ window.TrietHoc.Views = window.TrietHoc.Views || {};
     container.innerHTML = `
       <header class="reference-intro">
         <p class="eyebrow">Đọc và suy ngẫm</p>
-        <h1>Triết học và đời sống</h1>
+        <h1>Bài đọc triết học</h1>
         <p>Một lập luận nghe rất xuôi tai, một điều mình tin đã lâu, một lựa chọn khó xử. Triết học có thể bắt đầu ngay ở những chuyện ấy.</p>
         <p class="reference-note">${essays.length} bài đọc độc lập, có ví dụ và câu hỏi thực hành. Có thể đọc lần lượt hoặc bắt đầu từ vấn đề bạn quan tâm.</p>
       </header>

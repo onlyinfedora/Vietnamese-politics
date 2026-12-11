@@ -1,10 +1,10 @@
-# Chính trị Việt Nam
+# Triết học và đời sống
 
-Trang tự học độc lập về chính trị, pháp luật, lịch sử và lý luận chính trị. Các chuyên đề, bài giảng và trang văn kiện có liên kết đến nguồn để đối chiếu; nội dung trên web không thay thế chương trình đào tạo chính thức.
+Trang tự học về triết học và chính trị. Các bài đọc nối những câu hỏi về lập luận, tri thức và đạo đức với đời sống; các chuyên đề tìm hiểu hệ thống chính trị, Hiến pháp và kinh tế Việt Nam. Trang chủ hiển thị một danh ngôn mỗi ngày. Nội dung trên web không thay thế chương trình đào tạo chính thức.
 
 Kho bài giảng gồm 30 bài trong năm chặng, có câu hỏi ôn tập, phần đọc chuyên sâu và ghi chú riêng. Sơ đồ rộng có thể cuộn ngang bằng chuột, cảm ứng hoặc phím mũi tên khi đặt tiêu điểm vào khung sơ đồ.
 
-Mục **Triết học và đời sống** có tám bài đọc mở rộng về lập luận, tri thức, đạo đức, Plato, nguyên lý đầu tiên, trí tuệ nhân tạo và chính sách công. Có thể mở từ trang chủ, thanh điều hướng hoặc ô tìm kiếm; các bài giảng hiện có được giữ riêng.
+Mục **Bài đọc** có tám bài mở rộng về lập luận, tri thức, đạo đức, Plato, nguyên lý đầu tiên, trí tuệ nhân tạo và chính sách công. Có thể mở từ trang chủ, thanh điều hướng hoặc ô tìm kiếm.
 
 ## Chạy trang
 
